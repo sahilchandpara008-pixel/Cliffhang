@@ -36,7 +36,7 @@ npm run dev
 
 Open http://localhost:3000 and sign in with the admin email and password.
 
-**Put it online with Vercel (free Hobby plan is enough to start):** create a Vercel project from the `admin` folder, add the two values from `.env.example` under **Settings > Environment Variables**, and deploy. I did not create the Vercel project, since you asked me to check before making accounts or projects.
+**Online:** the admin panel is live at https://cliffhang-admin.vercel.app (Vercel project `cliffhang-admin`, built from the `admin` folder of the GitHub repository Cliffhang). Vercel asks you to sign in to your Vercel account before showing it, which keeps strangers out. To publish changes, open the project in Vercel and press Redeploy, or connect the repository under Settings > Git so every push deploys by itself.
 
 ## 4. Run the app on a phone or emulator
 

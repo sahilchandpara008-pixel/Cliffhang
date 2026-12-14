@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/state.dart';
+import '../../services/meta_events.dart';
 import '../../widgets/common.dart';
 
 /// After a UPI payment: shows only what the SERVER says about the order.
@@ -39,8 +40,12 @@ class _PayStatusScreenState extends ConsumerState<PayStatusScreen> {
     final o = await ref.read(apiProvider).order(widget.orderId);
     if (!mounted) return;
     final wasPaid = _o?.status == 'paid';
+    final watching = _o != null; // only count a purchase we saw change to paid
     setState(() => _o = o);
-    if (o?.status == 'paid' && !wasPaid) ref.read(meProvider.notifier).refresh();
+    if (o?.status == 'paid' && !wasPaid) {
+      ref.read(meProvider.notifier).refresh();
+      if (o != null && watching) MetaEvents.passBought(o.planCode, o.amount.toDouble()).ignore();
+    }
   }
 
   Future<void> _sendUtr() async {

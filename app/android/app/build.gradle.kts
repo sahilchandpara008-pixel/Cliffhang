@@ -15,6 +15,7 @@ if (file("google-services.json").exists()) {
 
 // Values that differ per environment live in android/local.properties (never commit it):
 //   admob.appId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+//   meta.appId=1234567890 and meta.clientToken=abc123 (Meta for Developers > your app > Settings)
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -45,6 +46,11 @@ android {
         // Google's public TEST AdMob app id until the real one is set in local.properties.
         manifestPlaceholders["admobAppId"] =
             localProps.getProperty("admob.appId") ?: "ca-app-pub-3940256099942544~3347511713"
+        // Meta (Facebook) SDK for ad install tracking. Off until meta.appId is set.
+        val metaAppId = localProps.getProperty("meta.appId") ?: ""
+        manifestPlaceholders["metaAppId"] = if (metaAppId.isEmpty()) "0" else metaAppId
+        manifestPlaceholders["metaClientToken"] = localProps.getProperty("meta.clientToken") ?: "0"
+        manifestPlaceholders["metaEnabled"] = if (metaAppId.isEmpty()) "false" else "true"
     }
 
     signingConfigs {

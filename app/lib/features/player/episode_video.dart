@@ -11,6 +11,7 @@ import '../../core/theme.dart';
 import '../../data/api.dart';
 import '../../data/models.dart';
 import '../../data/state.dart';
+import '../../services/meta_events.dart';
 import '../../services/playback_cache.dart';
 import '../../widgets/common.dart';
 
@@ -156,6 +157,7 @@ class _EpisodeVideoState extends ConsumerState<EpisodeVideo> with WidgetsBinding
     _startLogged = true;
     // Access is not locked, so this only records the view; it never charges coins.
     ref.read(apiProvider).startEpisode(ep.id, charge: true).ignore();
+    MetaEvents.watched(widget.show.id, ep.number).ignore();
   }
 
   void _saveProgress({bool completed = false}) {

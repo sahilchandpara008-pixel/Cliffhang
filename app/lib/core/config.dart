@@ -33,8 +33,17 @@ class AppConfig {
   /// Show "Save your account" (phone / Google sign-in). Off until phase 8.
   static const accountLinkingEnabled = bool.fromEnvironment('ACCOUNT_LINKING');
 
-  static const privacyUrl = String.fromEnvironment('PRIVACY_URL', defaultValue: 'https://example.com/privacy');
-  static const termsUrl = String.fromEnvironment('TERMS_URL', defaultValue: 'https://example.com/terms');
+  /// Turn on after meta.appId and meta.clientToken are in android/local.properties.
+  static const metaEnabled = bool.fromEnvironment('META_ENABLED');
+
+  /// The public website that holds every policy.
+  static const websiteUrl = String.fromEnvironment('WEBSITE_URL', defaultValue: 'https://cliffhang.vercel.app');
+  static String get privacyUrl => '$websiteUrl/privacy';
+  static String get termsUrl => '$websiteUrl/terms';
+  static String get refundsUrl => '$websiteUrl/refunds';
+  static String get coinsRulesUrl => '$websiteUrl/coins-and-passes';
+  static String get ratingsUrl => '$websiteUrl/content-ratings';
+  static String get deleteAccountUrl => '$websiteUrl/delete-account';
   static const shareBaseUrl = String.fromEnvironment('SHARE_BASE_URL', defaultValue: 'https://play.google.com/store/apps/details?id=com.cliffhang.app');
 
   static bool get isConfigured => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;

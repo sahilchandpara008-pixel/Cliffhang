@@ -29,6 +29,10 @@ class Prefs {
   String? get pendingUpiOrder => _p.getString('pending_upi_order');
   set pendingUpiOrder(String? v) => v == null ? _p.remove('pending_upi_order') : _p.setString('pending_upi_order', v);
 
+  /// Set after the first successful sign-in on this install (used for the install event).
+  bool get registered => _p.getBool('registered') ?? false;
+  set registered(bool v) => _p.setBool('registered', v);
+
   bool get seenSwipeHint => _p.getBool('seen_swipe_hint') ?? false;
   set seenSwipeHint(bool v) => _p.setBool('seen_swipe_hint', v);
 

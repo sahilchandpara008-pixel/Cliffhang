@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config.dart';
 import '../../core/theme.dart';
@@ -202,6 +203,8 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
               Text(b.$2, style: body(14, weight: FontWeight.w500, color: p.text)),
             ]),
           ),
+        const SizedBox(height: 12),
+        _LegalLine(p: p),
       ]),
     );
   }
@@ -349,5 +352,34 @@ class _PlanCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Small print under the passes: what you agree to and where the rules are.
+class _LegalLine extends StatelessWidget {
+  const _LegalLine({required this.p});
+  final Palette p;
+  @override
+  Widget build(BuildContext context) {
+    final small = body(12, color: p.faint, height: 1.5);
+    Widget link(String text, String url) => InkWell(
+          onTap: () => launchUrl(Uri.parse(url)),
+          child: Text(text, style: small.copyWith(color: p.accent, decoration: TextDecoration.underline, decorationColor: p.accent)),
+        );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(
+        AppConfig.upiBuild
+            ? 'UPI passes are one-time payments and never renew. Your pass starts once we confirm the payment, usually within a few hours.'
+            : 'Passes renew automatically until you cancel in Google Play > Payments & subscriptions. You keep access until the end of the period you paid for.',
+        style: small,
+      ),
+      const SizedBox(height: 8),
+      Wrap(spacing: 14, runSpacing: 6, children: [
+        link('Terms of use', AppConfig.termsUrl),
+        link('Refunds', AppConfig.refundsUrl),
+        link('Coins and passes rules', AppConfig.coinsRulesUrl),
+        link('Privacy', AppConfig.privacyUrl),
+      ]),
+    ]);
   }
 }

@@ -34,6 +34,13 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
+        <!-- Meta (Facebook) SDK for measuring app ads. Values come from android/local.properties
+             (meta.appId, meta.clientToken); everything stays off until they are set. -->
+        <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="fb${metaAppId}" />
+        <meta-data android:name="com.facebook.sdk.ClientToken" android:value="${metaClientToken}" />
+        <meta-data android:name="com.facebook.sdk.AutoInitEnabled" android:value="${metaEnabled}" />
+        <meta-data android:name="com.facebook.sdk.AutoLogAppEventsEnabled" android:value="${metaEnabled}" />
+        <meta-data android:name="com.facebook.sdk.AdvertiserIDCollectionEnabled" android:value="${metaEnabled}" />
         <!-- Default channel for push notifications (Firebase Cloud Messaging). -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"

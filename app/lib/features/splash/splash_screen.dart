@@ -7,6 +7,7 @@ import '../../data/state.dart';
 import '../../services/ads.dart';
 import '../../services/billing.dart';
 import '../../services/firebase_setup.dart';
+import '../../services/meta_events.dart';
 import '../../services/prefs.dart';
 import '../../widgets/common.dart';
 
@@ -32,7 +33,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     setState(() => _failed = false);
     try {
       final api = ref.read(apiProvider);
+      final firstOpen = !Prefs.I.registered;
       final me = await api.signInSilently(Prefs.I.deviceId);
+      if (firstOpen) {
+        Prefs.I.registered = true;
+        MetaEvents.registered().ignore();
+      }
       ref.read(meProvider.notifier).set(me);
       // None of these block the app while their keys are not set yet.
       Ads.I.init(me.userId);

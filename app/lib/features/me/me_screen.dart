@@ -147,8 +147,13 @@ class _MeScreenState extends ConsumerState<MeScreen> with WidgetsBindingObserver
               _Group(title: 'Help', children: [
                 _Tile(icon: Icons.support_agent_rounded, title: 'Help and support', subtitle: 'We reply within 24 hours', onTap: () => context.push('/help')),
                 _Tile(icon: Icons.gavel_rounded, title: 'Grievance officer', onTap: () => context.push('/grievance')),
-                _Tile(icon: Icons.description_outlined, title: 'Terms of use', onTap: () => launchUrl(Uri.parse(AppConfig.termsUrl))),
+              ]),
+              _Group(title: 'Policies', children: [
                 _Tile(icon: Icons.privacy_tip_outlined, title: 'Privacy policy', onTap: () => launchUrl(Uri.parse(AppConfig.privacyUrl))),
+                _Tile(icon: Icons.description_outlined, title: 'Terms of use', onTap: () => launchUrl(Uri.parse(AppConfig.termsUrl))),
+                _Tile(icon: Icons.currency_rupee_rounded, title: 'Refunds and cancellation', onTap: () => launchUrl(Uri.parse(AppConfig.refundsUrl))),
+                _Tile(icon: Icons.toll_rounded, title: 'Coins, rewards and passes', onTap: () => launchUrl(Uri.parse(AppConfig.coinsRulesUrl))),
+                _Tile(icon: Icons.shield_outlined, title: 'Content ratings', subtitle: 'What U, U/A and A mean', onTap: () => launchUrl(Uri.parse(AppConfig.ratingsUrl))),
               ]),
               _Group(title: 'Account', children: [
                 _Tile(icon: Icons.delete_outline_rounded, title: 'Delete my account', danger: true, onTap: _deleteAccount),

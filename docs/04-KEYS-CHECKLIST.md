@@ -48,12 +48,25 @@ Create a Video Library in the Bunny dashboard (Stream > Add Video Library). Then
 - [ ] Set `"FIREBASE_ENABLED": true` in `app/env.json`.
 - [ ] The build turns on Firebase and Crashlytics automatically when that file is present.
 
-## 7. Legal and support (before going live)
+## 7. Meta (Facebook and Instagram app ads)
 
-- [ ] Privacy policy and Terms pages online; put their links in `PRIVACY_URL` and `TERMS_URL` in `app/env.json`.
-- [ ] Admin > **Settings**: support email and grievance officer name, email and address (required under India's IT Rules 2021; shown in the app's Profile).
+- [ ] At developers.facebook.com create an app (type: Business), add the Android platform with package `com.cliffhang.app` and your release key hash.
+- [ ] Copy the **App ID** and **Client Token** (App settings > Advanced) into `app/android/local.properties` as `meta.appId=...` and `meta.clientToken=...`.
+- [ ] Set `"META_ENABLED": true` in `app/env.json` and `app/env.upi.json`, then rebuild.
+- [ ] In the Meta app settings put Privacy Policy URL `https://cliffhang-app.vercel.app/privacy` and Data Deletion Instructions URL `https://cliffhang-app.vercel.app/delete-account`.
+- [ ] Link the Meta app to your ad account in Business Settings, then create an App Promotion (app installs) campaign pointing to the Play Store listing.
+- [ ] The app sends: app installs and opens (automatic), first account creation, episode views, and UPI pass purchases. Google Play pass purchases are logged by Meta's SDK automatically.
+
+## 8. Legal and support (before going live)
+
+- [ ] Fill in your business name, address, support and privacy emails and grievance officer in `website/lib/site.ts` (they show as [brackets] until then), push, and redeploy the website.
+- [ ] Admin > **Settings**: the same support email and grievance officer details (shown inside the app's Profile).
+- [ ] Have a lawyer read the policies before launch. They're written for Indian law (DPDP Act 2023, IT Rules 2021, Consumer Protection E-Commerce Rules 2020) but I'm not a lawyer.
+- [ ] As a publisher of online curated content, the IT Rules 2021 expect you to inform the Ministry of Information and Broadcasting and join a self-regulating body. Ask your lawyer or CA about this.
+- [ ] Account deletion requests arrive in Admin > **Deletion requests**; process each within 30 days, as the policy promises.
+- [x] Policy links in the app point to the website (`WEBSITE_URL` in `app/env.json`).
 - [ ] `SHARE_BASE_URL` in `app/env.json`: the link people get when they share a show (your Play Store link is filled in already).
 
-## 8. Optional later
+## 9. Optional later
 
 - [ ] `ACCOUNT_LINKING`: leave `false` for now. It's for a later version where guests can attach a Google sign-in.

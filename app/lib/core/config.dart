@@ -37,7 +37,7 @@ class AppConfig {
   static const metaEnabled = bool.fromEnvironment('META_ENABLED');
 
   /// The public website that holds every policy.
-  static const websiteUrl = String.fromEnvironment('WEBSITE_URL', defaultValue: 'https://cliffhang.vercel.app');
+  static const websiteUrl = String.fromEnvironment('WEBSITE_URL', defaultValue: 'https://cliffhang-app.vercel.app');
   static String get privacyUrl => '$websiteUrl/privacy';
   static String get termsUrl => '$websiteUrl/terms';
   static String get refundsUrl => '$websiteUrl/refunds';

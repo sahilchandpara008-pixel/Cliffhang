@@ -36,7 +36,18 @@ npm run dev
 
 Open http://localhost:3000 and sign in with the admin email and password.
 
-**Online:** the admin panel is live at https://cliffhang-admin.vercel.app (Vercel project `cliffhang-admin`, built from the `admin` folder of the GitHub repository Cliffhang). Vercel asks you to sign in to your Vercel account before showing it, which keeps strangers out. To publish changes, open the project in Vercel and press Redeploy, or connect the repository under Settings > Git so every push deploys by itself.
+**Online:** the admin panel is live at https://ch-studio-x7q4m9.vercel.app/login (Vercel project `ch-studio-x7q4m9`, built from the `admin` folder of the GitHub repository Cliffhang). The old address cliffhang-admin.vercel.app now sends people to the public website. Keep the admin address private. Vercel asks you to sign in to your Vercel account before showing it, which keeps strangers out. To publish changes, open the project in Vercel and press Redeploy, or connect the repository under Settings > Git so every push deploys by itself.
+
+## 3b. Public website
+
+The public website with every policy is live at https://cliffhang-app.vercel.app (Vercel project `cliffhang`, built from the `website` folder). All business details (name, address, emails, grievance officer) live in one file, `website/lib/site.ts`; fill them in there, push, and press Redeploy in Vercel. The app opens these pages from Profile > Policies and from the passes screen.
+
+Use these addresses in Google Play Console and Meta:
+- Privacy policy: https://cliffhang-app.vercel.app/privacy
+- Terms: https://cliffhang-app.vercel.app/terms
+- Account and data deletion: https://cliffhang-app.vercel.app/delete-account (Play's "delete account URL" and Meta's "data deletion instructions URL")
+- Website / support: https://cliffhang-app.vercel.app and https://cliffhang-app.vercel.app/contact
+- app-ads.txt: https://cliffhang-app.vercel.app/app-ads.txt (add your AdMob line in `website/public/app-ads.txt`)
 
 ## 4. Run the app on a phone or emulator
 

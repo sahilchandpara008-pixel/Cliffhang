@@ -32,6 +32,14 @@ You asked me to make the calls and list them at the end. Any of these can be cha
 21. **Admin panel in Next.js**, to host on Vercel. Every action that touches coins, passes or admins runs as a checked database function.
 22. **Security:** signed-out visitors can't call any app function; internal helpers can't be called at all.
 
+## Website, policies and ads
+23. **Admin address** moved to ch-studio-x7q4m9.vercel.app, which is hard to guess. Vercel's own sign-in sits in front of it as a second lock.
+24. **Public website** at cliffhang-app.vercel.app (cliffhang.vercel.app was already taken by someone else): home page plus Privacy, Terms, Refunds and Cancellation, Coins Rewards and Passes, Content Ratings, Delete Account, Grievance and Contact.
+25. **Policies** written for Indian law and for Google Play and Meta's requirements, with business details left as [brackets] until you give them.
+26. **Age:** the app is for adults; under-18s only with a parent's consent, and no personalised ads for them.
+27. **Refunds:** Play refunds go through Google; UPI refunds only when a pass didn't activate, a duplicate charge, or a technical failure on our side; refunds within 5 to 7 working days.
+28. **Meta ads:** Meta's SDK is in the app but stays off until you add the Meta App ID; it measures installs, opens, first account, episode views and pass purchases.
+
 ## Left as they were
 - Your Supabase project is still named "Kinovault". Old Kinovault server functions (delete-account, upi-webhook, bunny-*, cloud-*, play-report) and storage buckets (media, public, cloud, downloads) are still there. I didn't delete them, since deleting can't be undone. You can remove them in the Supabase dashboard if you don't need them.
 - Three Mux server functions I deployed before you chose Bunny (mux-playback-token, mux-upload, mux-webhook) are still on Supabase but nothing uses them; you can delete them in the dashboard.

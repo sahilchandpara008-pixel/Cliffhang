@@ -3,7 +3,7 @@
 export const site = {
   name: "Cliffhang",
   tagline: "Real stories, fair price.",
-  url: "https://cliffhang.vercel.app",
+  url: "https://cliffhang-app.vercel.app",
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.cliffhang.app",
   packageName: "com.cliffhang.app",
 

@@ -1,0 +1,17 @@
+# Secrets and per-machine files
+.env
+.env.local
+**/.env.local
+app/android/key.properties
+app/android/app/google-services.json
+*.jks
+app/android/local.properties
+
+# Build output
+app/build/
+app/.dart_tool/
+app/android/.gradle/
+admin/node_modules/
+admin/.next/
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,15 @@
+# Edge function settings for `supabase functions deploy`.
+# Webhooks are called by Mux, AdMob and RevenueCat, which do not send a Supabase login,
+# so JWT checking is off for them; each one checks its own signature or secret instead.
+[functions.mux-webhook]
+verify_jwt = false
+[functions.admob-ssv]
+verify_jwt = false
+[functions.revenuecat-webhook]
+verify_jwt = false
+[functions.mux-playback-token]
+verify_jwt = true
+[functions.mux-upload]
+verify_jwt = true
+[functions.process-deletion]
+verify_jwt = true

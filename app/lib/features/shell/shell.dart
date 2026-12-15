@@ -10,11 +10,11 @@ class AppShell extends StatelessWidget {
   final StatefulNavigationShell shell;
 
   static const _items = [
-    (Icons.play_circle_outline_rounded, Icons.play_circle_rounded, 'For You'),
-    (Icons.explore_outlined, Icons.explore_rounded, 'Discover'),
+    (Icons.home_outlined, Icons.home_rounded, 'For You'),
+    (Icons.search_rounded, Icons.search_rounded, 'Discover'),
     (Icons.redeem_outlined, Icons.redeem_rounded, 'Rewards'),
-    (Icons.bookmarks_outlined, Icons.bookmarks_rounded, 'My List'),
-    (Icons.account_circle_outlined, Icons.account_circle_rounded, 'Profile'),
+    (Icons.bookmark_outline_rounded, Icons.bookmark_rounded, 'My List'),
+    (Icons.person_outline_rounded, Icons.person_rounded, 'Profile'),
   ];
 
   @override
@@ -42,12 +42,12 @@ class AppShell extends StatelessWidget {
                         duration: const Duration(milliseconds: 200),
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
                         decoration: BoxDecoration(
-                          color: i == shell.currentIndex ? p.accent.withValues(alpha: p.isDark ? 0.14 : 0.16) : Colors.transparent,
+                          color: Colors.transparent,
                           borderRadius: BorderRadius.circular(99),
                         ),
                         child: Icon(
                           i == shell.currentIndex ? _items[i].$2 : _items[i].$1,
-                          color: i == shell.currentIndex ? p.accent : p.faint,
+                          color: i == shell.currentIndex ? p.text : p.faint,
                           size: 24,
                         ),
                       ),

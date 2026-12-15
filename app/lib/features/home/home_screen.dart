@@ -176,7 +176,7 @@ class _HeroState extends State<_Hero> {
               child: GestureDetector(
                 onTap: () => context.push('/show/${s.id}'),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(14),
                   child: Stack(fit: StackFit.expand, children: [
                     NetImage(s.bannerUrl ?? s.posterUrl, title: s.title),
                     const DecoratedBox(
@@ -184,7 +184,7 @@ class _HeroState extends State<_Hero> {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [Color(0x00000000), Color(0xE6140F26)],
+                          colors: [Color(0x00000000), Color(0xE6000000)],
                           stops: [0.35, 1],
                         ),
                       ),
@@ -195,17 +195,17 @@ class _HeroState extends State<_Hero> {
                       bottom: 16,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(s.genres.take(2).join(' · ').toUpperCase(),
-                            style: body(11, weight: FontWeight.w700, color: Palette.dark.accent)),
+                            style: body(11, weight: FontWeight.w700, color: Palette.dark.primaryHi).copyWith(letterSpacing: 0.9)),
                         const SizedBox(height: 4),
                         Row(children: [
                           Expanded(
-                            child: Text(s.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: heading(22, color: Colors.white)),
+                            child: Text(s.title.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: display(30, color: Colors.white)),
                           ),
                           Container(
                             width: 44,
                             height: 44,
                             decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                            child: const Icon(Icons.play_arrow_rounded, color: Color(0xFF14101F), size: 28),
+                            child: const Icon(Icons.play_arrow_rounded, color: Color(0xFF0B0B0D), size: 28),
                           ),
                         ]),
                       ]),
@@ -226,7 +226,7 @@ class _HeroState extends State<_Hero> {
               margin: const EdgeInsets.symmetric(horizontal: 3),
               width: i == _i ? 18 : 6,
               height: 6,
-              decoration: BoxDecoration(color: i == _i ? p.accent : p.line, borderRadius: BorderRadius.circular(3)),
+              decoration: BoxDecoration(color: i == _i ? p.text : p.line, borderRadius: BorderRadius.circular(3)),
             ),
         ]),
       ],
@@ -240,7 +240,7 @@ class _HomeSkeleton extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(20, 20, 0, 0),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Padding(padding: EdgeInsets.only(right: 20), child: Skeleton(height: 200, radius: 24)),
+          const Padding(padding: EdgeInsets.only(right: 20), child: Skeleton(height: 200, radius: 12)),
           const SizedBox(height: 28),
           const Skeleton(width: 140, height: 18, radius: 6),
           const SizedBox(height: 14),

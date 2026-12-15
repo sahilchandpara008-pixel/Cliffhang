@@ -1,6 +1,6 @@
 # Cliffhang: design system and screens
 
-Theme: **Midnight Violet** (option B, which you picked in the earlier chat). Patterns studied in DramaBox, VibeShort and NetShort: guest-first entry straight into a story, a vertical swipe feed, a right-hand action rail, an episode grid with lock badges, a bottom unlock sheet, a daily check-in strip and a pass screen. Cliffhang uses the patterns, not their names, art or layouts, and has a fairer model: no coin store, a visible monthly limit and clear pass terms.
+Theme: **Cinematic black** (chosen 15 Dec 2026, replaces Midnight Violet; the colour table below is out of date, `app/lib/core/theme.dart` is the source of truth: near-black background, red `#E3243B` for actions, gold `#F5C14B` for coins, Inter for text, Anton for show titles, 8 to 12 px corners, red tile icon with a white "C" and play mark). Patterns studied in DramaBox, VibeShort and NetShort: guest-first entry straight into a story, a vertical swipe feed, a right-hand action rail, an episode grid with lock badges, a bottom unlock sheet, a daily check-in strip and a pass screen. Cliffhang uses the patterns, not their names, art or layouts, and has a fairer model: no coin store, a visible monthly limit and clear pass terms.
 
 Screenshots of every screen in light and dark are in `app/test/screens/goldens/`. Regenerate them with `flutter test test/screens --update-goldens`.
 

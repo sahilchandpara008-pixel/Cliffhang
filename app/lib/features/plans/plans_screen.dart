@@ -154,7 +154,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
           child: Container(
             width: 64,
             height: 64,
-            decoration: BoxDecoration(gradient: p.primaryGradient, borderRadius: BorderRadius.circular(22)),
+            decoration: BoxDecoration(gradient: p.primaryGradient, borderRadius: BorderRadius.circular(12)),
             child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 34),
           ),
         ),
@@ -330,7 +330,7 @@ class _PlanCard extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: selected ? p.primary.withValues(alpha: p.isDark ? 0.18 : 0.08) : p.surface1,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(color: selected ? p.primary : p.line, width: selected ? 2 : 1),
           ),
           child: Row(children: [

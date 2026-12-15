@@ -65,8 +65,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
       child: Scaffold(
         backgroundColor: p.bg,
         body: Stack(children: [
-          Positioned(left: -160, top: 80, child: _orb(460, const Color(0xFF231A52))),
-          Positioned(right: -120, bottom: 140, child: _orb(300, const Color(0xFF3A2A80))),
+          Positioned(left: -160, top: 80, child: _orb(460, const Color(0xFF1A1012))),
+          Positioned(right: -120, bottom: 140, child: _orb(300, const Color(0xFF2A0E14))),
           Center(
             child: FadeTransition(
               opacity: CurvedAnimation(parent: _anim, curve: Curves.easeOut),

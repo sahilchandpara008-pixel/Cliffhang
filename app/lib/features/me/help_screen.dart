@@ -113,7 +113,7 @@ class _TicketCard extends StatelessWidget {
     final (label, color) = switch (t.status) {
       'answered' => ('Answered', p.accent),
       'closed' => ('Closed', p.faint),
-      _ => ('Open', p.primaryHi),
+      _ => ('Open', p.muted),
     };
     return Panel(
       margin: const EdgeInsets.only(bottom: 10),
@@ -130,7 +130,7 @@ class _TicketCard extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: p.surface2, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: p.surface2, borderRadius: BorderRadius.circular(10)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Cliffhang support', style: body(11, weight: FontWeight.w700, color: p.accent)),
               const SizedBox(height: 4),

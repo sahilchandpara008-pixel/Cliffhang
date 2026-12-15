@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Cliffhang "Midnight Violet" design system (approved option B), in dark and light.
-/// Violet is the action colour, mint is the highlight (active tab, progress, coins).
+/// Cliffhang "cinematic black" design system, in dark and light.
+/// Red is the action colour, gold is for coins and rewards, artwork carries the rest.
 /// Video screens always use the dark palette. See docs/02-DESIGN.md.
 @immutable
 class Palette extends ThemeExtension<Palette> {
@@ -28,46 +28,48 @@ class Palette extends ThemeExtension<Palette> {
   final bool isDark;
 
   static const dark = Palette(
-    bg: Color(0xFF0E0B1A),
-    surface1: Color(0xFF1B1630),
-    surface2: Color(0xFF251E42),
-    line: Color(0xFF332A5C),
-    text: Color(0xFFF4F1FF),
-    muted: Color(0xFFB9B2D6),
-    faint: Color(0xFF8F88B3),
-    primary: Color(0xFF6D4AFF),
-    primaryHi: Color(0xFF8B6CFF),
+    bg: Color(0xFF0B0B0D),
+    surface1: Color(0xFF16161A),
+    surface2: Color(0xFF202026),
+    line: Color(0xFF2A2A31),
+    text: Color(0xFFFFFFFF),
+    muted: Color(0xFFA6A6B0),
+    faint: Color(0xFF8B8B96),
+    primary: Color(0xFFE3243B),
+    primaryHi: Color(0xFFFF6B72),
     onPrimary: Color(0xFFFFFFFF),
-    accent: Color(0xFF5EEAD4),
-    onAccent: Color(0xFF0B1F1C),
-    success: Color(0xFF8FE3A8),
-    danger: Color(0xFFFF9AA8),
+    accent: Color(0xFFF5C14B),
+    onAccent: Color(0xFF231700),
+    success: Color(0xFF39D98A),
+    danger: Color(0xFFFF7A80),
     isDark: true,
   );
 
   static const light = Palette(
-    bg: Color(0xFFF7F5FF),
+    bg: Color(0xFFF7F7F8),
     surface1: Color(0xFFFFFFFF),
-    surface2: Color(0xFFEFEBFF),
-    line: Color(0xFFE0D9FA),
-    text: Color(0xFF16112B),
-    muted: Color(0xFF5E5780),
-    faint: Color(0xFF8F88B3),
-    primary: Color(0xFF5B3BF0),
-    primaryHi: Color(0xFF6D4AFF),
+    surface2: Color(0xFFEEEEF1),
+    line: Color(0xFFE1E1E6),
+    text: Color(0xFF0B0B0D),
+    muted: Color(0xFF55555F),
+    faint: Color(0xFF6B6B76),
+    primary: Color(0xFFD81B36),
+    primaryHi: Color(0xFFE3243B),
     onPrimary: Color(0xFFFFFFFF),
-    accent: Color(0xFF0E9F8A),
+    accent: Color(0xFF8A5A00),
     onAccent: Color(0xFFFFFFFF),
-    success: Color(0xFF1F9D55),
-    danger: Color(0xFFD6334A),
+    success: Color(0xFF12804A),
+    danger: Color(0xFFC81D33),
     isDark: false,
   );
 
   LinearGradient get primaryGradient =>
-      LinearGradient(colors: [primaryHi, primary], begin: Alignment.topLeft, end: Alignment.bottomRight);
+      const LinearGradient(colors: [Color(0xFFE3243B), Color(0xFFC81D33)], begin: Alignment.topLeft, end: Alignment.bottomRight);
 
-  LinearGradient get heroGradient => LinearGradient(
-        colors: isDark ? const [Color(0xFF2A1A80), Color(0xFF140F26)] : const [Color(0xFF6D4AFF), Color(0xFF3B2A8C)],
+  /// Dark, warm panel used behind white text (coin balance, profile header, poster placeholders).
+  LinearGradient get heroGradient => const LinearGradient(
+        colors: [Color(0xFF2A2110), Color(0xFF16161A)],
+        stops: [0, 0.62],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       );
@@ -87,15 +89,19 @@ class Gap {
   static const xs = 4.0, s = 8.0, m = 12.0, l = 16.0, xl = 24.0, xxl = 32.0;
 }
 
-/// Sora everywhere (approved with option B). Headings 600/700, body 400/500.
+/// Inter for everything you read and tap; Anton (see [display]) for show titles only.
 TextStyle heading(double size, {FontWeight weight = FontWeight.w700, Color? color, double? height}) =>
-    TextStyle(fontFamily: 'Sora', fontSize: size, fontWeight: weight, color: color, height: height, letterSpacing: -0.3);
+    TextStyle(fontFamily: 'Inter', fontSize: size, fontWeight: weight, color: color, height: height, letterSpacing: -0.3);
+
+/// Tall poster lettering for show titles. Pass the title in upper case.
+TextStyle display(double size, {Color? color, double height = 1.02}) =>
+    TextStyle(fontFamily: 'Anton', fontSize: size, fontWeight: FontWeight.w400, color: color, height: height, letterSpacing: size * 0.012);
 
 TextStyle body(double size, {FontWeight weight = FontWeight.w400, Color? color, double? height}) =>
-    TextStyle(fontFamily: 'Sora', fontSize: size, fontWeight: weight, color: color, height: height, letterSpacing: -0.1);
+    TextStyle(fontFamily: 'Inter', fontSize: size, fontWeight: weight, color: color, height: height, letterSpacing: -0.1);
 
 ThemeData buildTheme(Palette p) {
-  final base = ThemeData(brightness: p.isDark ? Brightness.dark : Brightness.light, useMaterial3: true, fontFamily: 'Sora');
+  final base = ThemeData(brightness: p.isDark ? Brightness.dark : Brightness.light, useMaterial3: true, fontFamily: 'Inter');
   final scheme = ColorScheme(
     brightness: p.isDark ? Brightness.dark : Brightness.light,
     primary: p.primary,
@@ -107,7 +113,7 @@ ThemeData buildTheme(Palette p) {
     error: p.danger,
     onError: Colors.white,
   );
-  const pill = StadiumBorder();
+  final pill = RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
   return base.copyWith(
     extensions: [p],
     colorScheme: scheme,
@@ -115,7 +121,7 @@ ThemeData buildTheme(Palette p) {
     canvasColor: p.bg,
     dividerColor: p.line,
     dividerTheme: DividerThemeData(color: p.line, thickness: 1, space: 1),
-    textTheme: base.textTheme.apply(fontFamily: 'Sora', bodyColor: p.text, displayColor: p.text),
+    textTheme: base.textTheme.apply(fontFamily: 'Inter', bodyColor: p.text, displayColor: p.text),
     iconTheme: IconThemeData(color: p.text),
     appBarTheme: AppBarTheme(
       backgroundColor: p.bg,
@@ -130,12 +136,12 @@ ThemeData buildTheme(Palette p) {
       surfaceTintColor: Colors.transparent,
       showDragHandle: true,
       dragHandleColor: p.line,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: p.surface1,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       titleTextStyle: heading(18, color: p.text),
       contentTextStyle: body(14, color: p.muted, height: 1.45),
     ),
@@ -147,7 +153,7 @@ ThemeData buildTheme(Palette p) {
         disabledForegroundColor: p.faint,
         minimumSize: const Size.fromHeight(52),
         shape: pill,
-        textStyle: heading(15, weight: FontWeight.w600),
+        textStyle: heading(16, weight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -156,26 +162,26 @@ ThemeData buildTheme(Palette p) {
         side: BorderSide(color: p.line, width: 1.5),
         minimumSize: const Size.fromHeight(52),
         shape: pill,
-        textStyle: heading(15, weight: FontWeight.w600),
+        textStyle: heading(16, weight: FontWeight.w700),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(foregroundColor: p.isDark ? p.accent : p.primary, textStyle: body(14, weight: FontWeight.w600)),
+      style: TextButton.styleFrom(foregroundColor: p.isDark ? p.text : p.primary, textStyle: body(14, weight: FontWeight.w600)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: p.surface2,
       hintStyle: body(14, color: p.faint),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: p.primary, width: 1.5)),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide(color: p.primary, width: 1.5)),
       contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: p.isDark ? p.surface2 : p.text,
       contentTextStyle: body(14, color: p.isDark ? p.text : p.bg),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : p.faint),

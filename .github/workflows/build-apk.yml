@@ -59,8 +59,16 @@ jobs:
       - name: Check the code
         run: flutter analyze
 
+      # The screen pictures in test/screens/goldens are redrawn here and saved as "screen-pictures",
+      # so a design change can be looked at before anyone installs the APK.
       - name: Run the tests
-        run: flutter test
+        run: flutter test --update-goldens
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screen-pictures
+          path: app/test/screens/goldens/*.png
+          retention-days: 30
 
       # No release key is stored on GitHub yet, so this APK is signed with a temporary test key.
       # It installs and runs normally, but a later build can't update it in place

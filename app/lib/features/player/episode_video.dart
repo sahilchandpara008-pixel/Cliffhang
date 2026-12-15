@@ -229,7 +229,7 @@ class _EpisodeVideoState extends ConsumerState<EpisodeVideo> with WidgetsBinding
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x99000000), Color(0x00000000), Color(0x00000000), Color(0xCC0E0B1A)],
+                colors: [Color(0x99000000), Color(0x00000000), Color(0x00000000), Color(0xEB000000)],
                 stops: [0, 0.18, 0.55, 1],
               ),
             ),
@@ -280,7 +280,7 @@ class _EpisodeVideoState extends ConsumerState<EpisodeVideo> with WidgetsBinding
               child: AnimatedOpacity(
                 opacity: _heart ? 1 : 0,
                 duration: const Duration(milliseconds: 220),
-                child: const Icon(Icons.favorite_rounded, color: Color(0xFFFF6B8A), size: 110),
+                child: const Icon(Icons.favorite_rounded, color: Color(0xFFE3243B), size: 110),
               ),
             ),
           ),
@@ -295,7 +295,7 @@ class _EpisodeVideoState extends ConsumerState<EpisodeVideo> with WidgetsBinding
               : LinearProgressIndicator(
                   value: progress.clamp(0, 1),
                   minHeight: 3,
-                  color: Palette.dark.accent,
+                  color: Palette.dark.primary,
                   backgroundColor: Colors.white.withValues(alpha: 0.18),
                 ),
         ),
@@ -319,7 +319,7 @@ class _Scrubber extends StatelessWidget {
                 trackHeight: 3,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                 overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
-                activeTrackColor: Palette.dark.accent,
+                activeTrackColor: Palette.dark.primary,
                 thumbColor: Colors.white,
                 inactiveTrackColor: Colors.white24,
               ),
@@ -349,7 +349,7 @@ class _LockedCover extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
           child: Container(
-            color: const Color(0x990E0B1A),
+            color: const Color(0x99000000),
             alignment: Alignment.center,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Container(

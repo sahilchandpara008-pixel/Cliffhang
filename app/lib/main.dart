@@ -14,7 +14,7 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.light,
-    systemNavigationBarColor: Color(0xFF0E0B0A),
+    systemNavigationBarColor: Color(0xFF0B0B0D),
     systemNavigationBarIconBrightness: Brightness.light,
   ));
   await Prefs.init();

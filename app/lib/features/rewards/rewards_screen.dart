@@ -103,8 +103,8 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen> {
                 Container(
                   width: 48,
                   height: 48,
-                  decoration: BoxDecoration(color: p.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(16)),
-                  child: Icon(Icons.smart_display_rounded, color: p.primaryHi),
+                  decoration: BoxDecoration(color: p.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(10)),
+                  child: Icon(Icons.smart_display_rounded, color: p.accent),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -176,10 +176,10 @@ class _Balance extends StatelessWidget {
               tween: IntTween(begin: 0, end: me.balance),
               duration: const Duration(milliseconds: 800),
               curve: Curves.easeOutCubic,
-              builder: (_, v, _) => Text('$v', style: heading(44, color: Colors.white, height: 1)),
+              builder: (_, v, _) => Text('$v', style: display(54, color: Palette.dark.accent, height: 1)),
             ),
             const SizedBox(height: 8),
-            Text('Earned, never sold', style: body(12, color: Palette.dark.accent, weight: FontWeight.w600)),
+            Text('Earned, never sold', style: body(12, color: Colors.white70, weight: FontWeight.w500)),
           ]),
         ),
         const CoinIcon(size: 64),
@@ -240,7 +240,7 @@ class _Day extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: done ? p.accent.withValues(alpha: 0.16) : (isToday ? p.primary : p.surface2),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(10),
           border: isToday && !done ? null : Border.all(color: done ? p.accent.withValues(alpha: 0.5) : Colors.transparent),
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -327,7 +327,7 @@ class CoinRow extends StatelessWidget {
       leading: Container(
         width: 36,
         height: 36,
-        decoration: BoxDecoration(color: (plus ? p.accent : p.primary).withValues(alpha: 0.14), shape: BoxShape.circle),
+        decoration: BoxDecoration(color: (plus ? p.accent : p.muted).withValues(alpha: 0.14), shape: BoxShape.circle),
         child: Icon(
           switch (entry.reason) {
             'ad_reward' => Icons.smart_display_rounded,
@@ -336,7 +336,7 @@ class CoinRow extends StatelessWidget {
             _ => Icons.support_agent_rounded,
           },
           size: 18,
-          color: plus ? p.accent : p.primaryHi,
+          color: plus ? p.accent : p.muted,
         ),
       ),
       title: Text(coinReason(entry.reason), style: body(14, weight: FontWeight.w600, color: p.text)),

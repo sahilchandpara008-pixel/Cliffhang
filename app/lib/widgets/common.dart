@@ -7,21 +7,14 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../data/state.dart';
 
-/// Lower-case "cliffhang" wordmark with a mint dot, as in the approved design.
+/// "CLIFFHANG" wordmark in the poster lettering.
 class Wordmark extends StatelessWidget {
   const Wordmark({super.key, this.size = 20, this.color});
   final double size;
   final Color? color;
   @override
-  Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Text('cliffhang', style: heading(size, color: color ?? context.pal.text)),
-        Container(
-          width: size * 0.28,
-          height: size * 0.28,
-          margin: EdgeInsets.only(left: size * 0.08, bottom: size * 0.18),
-          decoration: BoxDecoration(color: context.pal.accent, shape: BoxShape.circle),
-        ),
-      ]);
+  Widget build(BuildContext context) =>
+      Text('CLIFFHANG', style: display(size * 1.1, color: color ?? context.pal.text, height: 1).copyWith(letterSpacing: size * 0.05));
 }
 
 class CoinIcon extends StatelessWidget {
@@ -29,13 +22,14 @@ class CoinIcon extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context) {
-    final p = context.pal;
+    // Coins are always gold, in light and dark.
+    const gold = Palette.dark;
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: p.accent, border: Border.all(color: p.onAccent.withValues(alpha: 0.25), width: size * 0.08)),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: gold.accent, border: Border.all(color: gold.onAccent.withValues(alpha: 0.25), width: size * 0.08)),
       alignment: Alignment.center,
-      child: Icon(Icons.bolt_rounded, size: size * 0.7, color: p.onAccent),
+      child: Icon(Icons.bolt_rounded, size: size * 0.7, color: gold.onAccent),
     );
   }
 }
@@ -99,7 +93,7 @@ class NetImage extends StatelessWidget {
       padding: const EdgeInsets.all(10),
       child: title == null
           ? Icon(Icons.movie_filter_rounded, color: Colors.white.withValues(alpha: 0.35), size: 28)
-          : Text(title!, textAlign: TextAlign.center, maxLines: 3, style: heading(14, color: Colors.white)),
+          : Text(title!.toUpperCase(), textAlign: TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis, style: display(17, color: Colors.white, height: 1.1)),
     );
     final img = (url == null || url!.isEmpty)
         ? placeholder
@@ -129,7 +123,7 @@ class PosterCard extends StatelessWidget {
     final poster = AspectRatio(
       aspectRatio: 2 / 3,
       child: Stack(fit: StackFit.expand, children: [
-        NetImage(show.posterUrl, radius: 16, title: show.title),
+        NetImage(show.posterUrl, radius: 8, title: show.title),
         Positioned(left: 8, top: 8, child: Pill(text: '${show.episodeCount} EP', dark: true)),
         if (progress != null)
           Positioned(
@@ -141,7 +135,7 @@ class PosterCard extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: progress!.clamp(0.02, 1),
                 minHeight: 4,
-                color: p.accent,
+                color: p.primary,
                 backgroundColor: Colors.white.withValues(alpha: 0.25),
               ),
             ),
@@ -172,8 +166,8 @@ class PosterCard extends StatelessWidget {
     if (rank == null) return tappable;
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(
-        width: 34,
-        child: Text('$rank', style: heading(40, color: p.isDark ? p.accent : p.primary, height: 1.05)),
+        width: rank! < 10 ? 34 : 50,
+        child: Text('$rank', style: display(56, color: p.faint, height: 1)),
       ),
       tappable,
     ]);
@@ -196,7 +190,7 @@ class Pill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: color ?? (dark ? Colors.black.withValues(alpha: 0.55) : p.surface2),
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (icon != null) ...[Icon(icon, size: 12, color: fg), const SizedBox(width: 4)],
@@ -215,8 +209,8 @@ class GenreChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.pal;
-    final bg = selected ? p.accent : (onVideo ? Colors.white.withValues(alpha: 0.16) : p.surface2);
-    final fg = selected ? p.onAccent : (onVideo ? Colors.white : p.text);
+    final bg = selected ? p.text : (onVideo ? Colors.white.withValues(alpha: 0.16) : p.surface2);
+    final fg = selected ? p.bg : (onVideo ? Colors.white : p.text);
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -272,14 +266,14 @@ class Panel extends StatelessWidget {
       padding: margin ?? EdgeInsets.zero,
       child: Material(
         color: gradient == null ? p.surface1 : Colors.transparent,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
           child: Ink(
             decoration: BoxDecoration(
               gradient: gradient,
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(12),
               border: gradient == null && !p.isDark ? Border.all(color: p.line) : null,
             ),
             padding: padding,
@@ -309,7 +303,7 @@ class EmptyState extends StatelessWidget {
             width: 76,
             height: 76,
             decoration: BoxDecoration(color: p.surface2, shape: BoxShape.circle),
-            child: Icon(icon, color: p.isDark ? p.accent : p.primary, size: 34),
+            child: Icon(icon, color: p.muted, size: 34),
           ),
           const SizedBox(height: 18),
           Text(title, style: heading(18, color: p.text), textAlign: TextAlign.center),

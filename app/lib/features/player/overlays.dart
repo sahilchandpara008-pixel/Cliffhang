@@ -30,7 +30,7 @@ class RailButton extends StatelessWidget {
               Container(
                 width: 48,
                 height: 48,
-                decoration: BoxDecoration(color: const Color(0x99140E2C), borderRadius: BorderRadius.circular(24)),
+                decoration: BoxDecoration(color: const Color(0x990B0B0D), borderRadius: BorderRadius.circular(14)),
                 child: Icon(icon, color: color ?? Colors.white, size: 24),
               ),
               const SizedBox(height: 4),
@@ -95,7 +95,7 @@ class _ActionRailState extends ConsumerState<ActionRail> {
     return Column(mainAxisSize: MainAxisSize.min, children: [
       RailButton(
         icon: ep.liked ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-        color: ep.liked ? const Color(0xFFFF6B8A) : null,
+        color: ep.liked ? const Color(0xFFE3243B) : null,
         label: ep.likeCount == 0 ? 'Like' : compactCount(ep.likeCount),
         semantic: ep.liked ? 'Unlike' : 'Like',
         onTap: _like,
@@ -140,7 +140,7 @@ class _ShowInfoState extends State<ShowInfo> {
         GenreChip('Episode ${ep.number} · $status', onVideo: true),
       ]),
       const SizedBox(height: 10),
-      Text(s.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: heading(26, color: Colors.white, height: 1.1)),
+      Text(s.title.toUpperCase(), maxLines: 2, overflow: TextOverflow.ellipsis, style: display(38, color: Colors.white)),
       if (s.synopsis.isNotEmpty) ...[
         const SizedBox(height: 6),
         GestureDetector(
@@ -152,7 +152,7 @@ class _ShowInfoState extends State<ShowInfo> {
               s.synopsis,
               maxLines: _open ? 8 : 2,
               overflow: TextOverflow.ellipsis,
-              style: body(14, color: const Color(0xFFE4E0F5), height: 1.45),
+              style: body(14, color: const Color(0xFFE4E4EA), height: 1.45),
             ),
           ),
         ),
@@ -178,9 +178,9 @@ class WhitePill extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(icon, size: 18, color: const Color(0xFF14101F)),
+              Icon(icon, size: 18, color: const Color(0xFF0B0B0D)),
               const SizedBox(width: 8),
-              Text(label, style: body(14, weight: FontWeight.w600, color: const Color(0xFF14101F))),
+              Text(label, style: body(14, weight: FontWeight.w600, color: const Color(0xFF0B0B0D))),
             ]),
           ),
         ),

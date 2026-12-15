@@ -120,7 +120,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
           return Stack(children: [
             RefreshIndicator(
               onRefresh: _refresh,
-              color: Palette.dark.accent,
+              color: Palette.dark.primary,
               child: PageView.builder(
                 controller: _pages,
                 scrollDirection: Axis.vertical,

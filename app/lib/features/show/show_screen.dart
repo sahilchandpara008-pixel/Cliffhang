@@ -88,7 +88,7 @@ class _ShowScreenState extends ConsumerState<ShowScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               sliver: SliverList.list(children: [
-                Text(s.title, style: heading(28, color: p.text, height: 1.15)),
+                Text(s.title.toUpperCase(), style: display(36, color: p.text)),
                 const SizedBox(height: 12),
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   Pill(text: s.ageRating, color: p.accent.withValues(alpha: 0.16), textColor: p.accent),

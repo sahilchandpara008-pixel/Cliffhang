@@ -74,14 +74,15 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   fonts:
-    - family: Sora
+    - family: Inter
       fonts:
-        - asset: assets/fonts/Sora_400Regular.ttf
-        - asset: assets/fonts/Sora_500Medium.ttf
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Sora_600SemiBold.ttf
+        - asset: assets/fonts/Inter-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Sora_700Bold.ttf
+        - asset: assets/fonts/Inter-Bold.ttf
           weight: 700
-        - asset: assets/fonts/Sora_800ExtraBold.ttf
-          weight: 800
+    - family: Anton
+      fonts:
+        - asset: assets/fonts/Anton-Regular.ttf

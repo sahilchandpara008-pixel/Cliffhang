@@ -115,11 +115,11 @@ class _Tile extends StatelessWidget {
       label: 'Episode ${ep.number}${locked ? ', locked' : ''}',
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(10),
         child: Container(
           decoration: BoxDecoration(
             color: current ? p.primary : p.surface2,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
             border: current ? null : Border.all(color: p.line.withValues(alpha: 0.6)),
           ),
           child: Stack(children: [

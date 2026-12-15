@@ -93,7 +93,7 @@ class _MeScreenState extends ConsumerState<MeScreen> with WidgetsBindingObserver
                     Container(
                       width: 44,
                       height: 44,
-                      decoration: BoxDecoration(color: p.accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(14)),
+                      decoration: BoxDecoration(color: p.accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
                       child: Icon(Icons.notifications_active_rounded, color: p.accent),
                     ),
                     const SizedBox(width: 12),
@@ -216,9 +216,9 @@ class _AccountCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  const Icon(Icons.cloud_done_rounded, size: 18, color: Color(0xFF14101F)),
+                  const Icon(Icons.cloud_done_rounded, size: 18, color: Color(0xFF0B0B0D)),
                   const SizedBox(width: 8),
-                  Text('Save my progress', style: body(14, weight: FontWeight.w600, color: const Color(0xFF14101F))),
+                  Text('Save my progress', style: body(14, weight: FontWeight.w600, color: const Color(0xFF0B0B0D))),
                 ]),
               ),
             ),
@@ -245,7 +245,7 @@ class _PassCard extends StatelessWidget {
         Container(
           width: 44,
           height: 44,
-          decoration: BoxDecoration(gradient: p.primaryGradient, borderRadius: BorderRadius.circular(14)),
+          decoration: BoxDecoration(gradient: p.primaryGradient, borderRadius: BorderRadius.circular(10)),
           child: const Icon(Icons.workspace_premium_rounded, color: Colors.white),
         ),
         const SizedBox(width: 12),

@@ -28,7 +28,8 @@ val keyProps = Properties().apply {
 
 android {
     namespace = "com.cliffhang.app"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler needs Android SDK 37 or newer to compile (this does not change which phones can install the app).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

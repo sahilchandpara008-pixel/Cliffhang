@@ -53,3 +53,4 @@ android/key.properties
 android/app/google-services.json
 *.jks
 env.upi.json
+env.ci.json

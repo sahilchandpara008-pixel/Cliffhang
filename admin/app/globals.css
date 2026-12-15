@@ -13,6 +13,7 @@
   --primary-hi: #e3243b;
   --on-primary: #ffffff;
   --accent: #8a5a00;
+  --on-accent: #ffffff;
   --accent-soft: #fbf0d4;
   --success: #12804a;
   --danger: #c81d33;
@@ -32,6 +33,7 @@
   --primary-hi: #ff6b72;
   --on-primary: #ffffff;
   --accent: #f5c14b;
+  --on-accent: #231700;
   --accent-soft: rgba(245, 193, 75, 0.14);
   --success: #39d98a;
   --danger: #ff7a80;
@@ -52,6 +54,7 @@
   --color-primary-hi: var(--primary-hi);
   --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-success: var(--success);
   --color-danger: var(--danger);

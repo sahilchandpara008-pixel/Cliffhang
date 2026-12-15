@@ -36,14 +36,14 @@ export default function LoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-[#140f26] lg:block">
-        <div className="absolute -left-40 top-20 size-[520px] rounded-full bg-[#231a52]" />
-        <div className="absolute -right-24 bottom-24 size-[320px] rounded-full bg-[#3a2a80]" />
+      <div className="relative hidden overflow-hidden bg-[#0b0b0d] lg:block">
+        <div className="absolute -left-40 top-20 size-[520px] rounded-full bg-[#1a1012]" />
+        <div className="absolute -right-24 bottom-24 size-[320px] rounded-full bg-[#2a0e14]" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
-          <div className="flex items-end gap-1 text-2xl font-bold">cliffhang<span className="mb-2 size-2.5 rounded-full bg-[#5eead4]" /></div>
+          <div className="text-2xl font-bold tracking-[0.08em]">CLIFFHANG</div>
           <div>
             <p className="text-4xl font-bold leading-tight">Real stories,<br />fair price.</p>
-            <p className="mt-4 max-w-sm text-[#b9b2d6]">Upload episodes, set what is free, answer viewers and confirm payments, all in one place.</p>
+            <p className="mt-4 max-w-sm text-[#a6a6b0]">Upload episodes, set what is free, answer viewers and confirm payments, all in one place.</p>
           </div>
         </div>
       </div>

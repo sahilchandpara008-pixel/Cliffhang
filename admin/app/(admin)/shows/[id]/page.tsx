@@ -110,7 +110,7 @@ export default function ShowEditor() {
                     const on = form.genres.includes(g);
                     return (
                       <button key={g} type="button" onClick={() => set("genres", on ? form.genres.filter((x) => x !== g) : [...form.genres, g])}
-                        className={cx("rounded-full px-3.5 py-1.5 text-xs font-semibold transition", on ? "bg-accent text-[#0b1f1c]" : "bg-surface2 text-muted hover:text-text")}>
+                        className={cx("rounded-full px-3.5 py-1.5 text-xs font-semibold transition", on ? "bg-accent text-on-accent" : "bg-surface2 text-muted hover:text-text")}>
                         {g}
                       </button>
                     );
@@ -388,7 +388,7 @@ function FunnelView({ showId }: { showId: string }) {
             <div key={r.episode_id} className="flex items-center gap-3 text-sm">
               <span className="w-10 shrink-0 text-right font-semibold tabular">{r.number}</span>
               <div className="h-6 flex-1 overflow-hidden rounded-md bg-surface2">
-                <div className={cx("flex h-full items-center rounded-md px-2 text-[11px] font-bold text-white", r.is_locked ? "bg-primary" : "bg-accent text-[#0b1f1c]")} style={{ width: `${Math.max(3, (r.viewers / top) * 100)}%` }}>
+                <div className={cx("flex h-full items-center rounded-md px-2 text-[11px] font-bold text-white", r.is_locked ? "bg-primary" : "bg-accent text-on-accent")} style={{ width: `${Math.max(3, (r.viewers / top) * 100)}%` }}>
                   {r.viewers}
                 </div>
               </div>

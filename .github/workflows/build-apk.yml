@@ -14,8 +14,9 @@ on:
   push:
     branches: [ci/build-apk]
 
+# Write access is only used to save the redrawn screen pictures back to this branch.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -63,6 +64,15 @@ jobs:
       # so a design change can be looked at before anyone installs the APK.
       - name: Run the tests
         run: flutter test --update-goldens
+
+      - name: Save the screen pictures to the branch
+        if: github.event_name == 'push'
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/test/screens/goldens
+          git diff --cached --quiet || (git commit -m "Redraw screen pictures [skip ci]" && git push)
 
       - uses: actions/upload-artifact@v4
         with:

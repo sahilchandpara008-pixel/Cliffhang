@@ -9,8 +9,8 @@ export const site = {
 
   operator: "[Business or owner name]",
   address: "[Full postal address], Surat, Gujarat, India",
-  supportEmail: "[support email]",
-  privacyEmail: "[privacy email, can be the same as support]",
+  supportEmail: "help.clifhange@gmail.com",
+  privacyEmail: "help.clifhange@gmail.com",
 
   grievanceOfficer: {
     name: "[Grievance officer name]",
